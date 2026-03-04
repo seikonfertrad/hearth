@@ -1,0 +1,58 @@
+{
+  "name": "hearth",
+  "version": "1.0.0",
+  "description": "Distraction-free writing app with outline panel and consequence mode. Tend the fire or your words disappear.",
+  "main": "main.js",
+  "author": "Konrad Seifert",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/seikonfertrad/hearth.git"
+  },
+  "scripts": {
+    "build": "esbuild renderer/src/app.js --bundle --outfile=renderer/bundle.js --format=iife --platform=browser",
+    "start": "npm run build && electron .",
+    "dev": "npm run build && electron . --dev",
+    "pack": "npm run build && electron-builder --dir",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "@codemirror/lang-markdown": "^6.3.1",
+    "@codemirror/language-data": "^6.5.1",
+    "@codemirror/state": "^6.4.1",
+    "@codemirror/view": "^6.34.2",
+    "codemirror": "^6.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.konradseifert.hearth",
+    "productName": "Hearth",
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "assets/icons/icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["arm64", "x64"]
+        }
+      ]
+    },
+    "dmg": {
+      "title": "Hearth",
+      "icon": "assets/icons/icon.icns"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/index.html",
+      "renderer/styles.css",
+      "renderer/bundle.js",
+      "assets/icons/icon.icns",
+      "assets/icon.png"
+    ]
+  }
+}

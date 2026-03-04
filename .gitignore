@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+*.dmg
+assets/icons/icon.iconset/
+
+# Never commit personal content
+drafts/
+blog-writing/
+*.draft.md
